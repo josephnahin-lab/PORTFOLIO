@@ -72,7 +72,7 @@
                 <div class="hero-photo">
                     <div class="photo-background"></div>
                     <div class="photo-card">
-                        <img src="WhatsApp Image 2026-08-31 at 21.42.30.jpeg"
+                        <img src="WhatsApp Image 2026-11-28 at 05.03.11.jpeg"
                              alt="Portrait de Joseph Nahin">
                     </div>
                     <div class="floating-card card-one">
@@ -482,7 +482,7 @@
                             </div>
                             <div>
                                 <small>Email</small>
-                                <p>josephnahin@icloud.com</p>
+                                <p><a href="mailto:josephnahin@icloud.com">josephnahin@icloud.com</a></p>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -491,7 +491,7 @@
                             </div>
                             <div>
                                 <small>Téléphone</small>
-                                <p>+225 0585946090</p>
+                                <p><a href="https://wa.me/2250585946090" target="_blank" rel="noreferrer">+225 05 85 94 60 90</a></p>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -567,7 +567,6 @@
            
         </div>
     </footer>
-    <script src="PORT.JS"></script>
     <script>
         (() => {
             const projectCards = [...document.querySelectorAll(".project-card")];
@@ -591,13 +590,19 @@
             }, { passive: true });
             updateProgress();
 
-            if (reduced || !("IntersectionObserver" in window)) return;
+            if (!reduced && ("IntersectionObserver" in window)) {
 
             document.body.classList.add("reveal-ready", "motion-ready");
             projectCards.forEach((item, index) => item.style.setProperty("--reveal-delay", `${(index % 3) * 85}ms`));
             motionItems.forEach((item, index) => {
                 item.classList.add("motion-item");
+                if (item.matches(".section-title, .skill-card")) {
+                    item.classList.add(index % 2 === 0 ? "motion-from-left" : "motion-from-right");
+                }
                 item.style.setProperty("--motion-delay", `${(index % 3) * 75}ms`);
+            });
+            projectCards.forEach((item, index) => {
+                item.classList.add("motion-item", index % 2 === 0 ? "motion-from-left" : "motion-from-right");
             });
 
             const observer = new IntersectionObserver(entries => {
@@ -609,6 +614,25 @@
                 });
             }, { threshold: 0.14, rootMargin: "0px 0px -28px 0px" });
             [...projectCards, ...motionItems].forEach(item => observer.observe(item));
+
+            }
+
+            const contactForm = document.querySelector(".contact-form");
+            contactForm?.addEventListener("submit", event => {
+                event.preventDefault();
+                const data = new FormData(contactForm);
+                const name = String(data.get("name") || "").trim();
+                const email = String(data.get("email") || "").trim();
+                const subject = String(data.get("subject") || "Prise de contact depuis le portfolio").trim();
+                const message = String(data.get("message") || "").trim();
+                const body = `Nom : ${name}\nEmail : ${email}\n\n${message}`;
+                const target = event.submitter?.dataset.target;
+                if (target === "whatsapp") {
+                    window.open(`https://wa.me/2250585946090?text=${encodeURIComponent(`${subject}\n\n${body}`)}`, "_blank", "noopener,noreferrer");
+                } else {
+                    window.location.href = `mailto:josephnahin@icloud.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                }
+            });
         })();
     </script>
 </body>
